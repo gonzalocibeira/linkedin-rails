@@ -97,6 +97,51 @@ The helper validates data, dependencies, fingerprints and file versions; the ski
 
 Browser scheduling currently targets personal profiles. Live LinkedIn support and device timezone are checked at execution rather than encoded as permanent UI selectors/limits. Without capable browser tools, review can prepare an approved manual publication packet.
 
+## What the Python code does
+
+The skills use the Python helper to keep local files and workflow state consistent. The agent interprets your inputs, writes posts, researches topics, creates visuals and operates the browser. Python handles the repeatable checks and file operations behind those tasks. During normal use, the agent runs the helper for you.
+
+### From a proposal to an approved update
+
+1. **Prepare a proposal.** `proposal create` stages candidate changes and artifacts in OS temporary storage, outside your saved workspace, and records the current file hashes. Save proposals include a complete proposed master file, a change review and draft/asset previews. Your saved files remain unchanged.
+2. **Record your selection.** After you approve specific items and a scope (`save`, `editorial` or `schedule`), the agent records your actual response. The helper checks that the approval matches the reviewed bundle, that dependencies were selected and that the files have not changed since review. Changed files require a fresh proposal and approval.
+3. **Apply selected changes.** `proposal apply` rebuilds the result from the selected operations, validates the resulting contract and references, then writes under a workspace lock. It records the approval, increments the workspace revision and appends change history. Editorial approval fingerprints the exact publication material; saving changed text or attachments invalidates that readiness.
+4. **Record browser outcomes.** Scheduling approval binds the account, content, attachments and publication times. The agent performs and verifies the browser action. `record-result` checks the observed result against that approval and records its evidence and status. Creating or approving a manifest does not itself schedule a post.
+
+The agent must obtain real user consent and verify external results. The helper checks the supplied approval and evidence records; it cannot independently authenticate the person approving them or inspect LinkedIn.
+
+### Transactions and recovery
+
+Before replacing files, the helper stores their prior bytes, candidate bytes and a transaction journal under `.rails/transactions/`. Each file is replaced atomically, while the journal tracks progress across the whole batch. An interruption can leave an incomplete batch that must be recovered before further writes.
+
+`recover` rolls back incomplete local transactions when every affected file still matches its expected old or new hash. It stops if it finds later edits or a damaged backup, so recovery does not overwrite unrelated work. It operates on local files; already confirmed LinkedIn actions remain in place.
+
+Verified scheduling receipts are retained before the canonical status update. If scheduling succeeds but a local write fails, recover the local transaction as needed and replay the retained receipt to repair the records. Inspect the receipt and queue before any browser retry to avoid scheduling the same post twice.
+
+### Code layout
+
+The installed runtime lives under `li-rails-start/scripts/`:
+
+| File | Responsibility |
+| --- | --- |
+| [rails.py](skills/li-rails-start/scripts/rails.py) | CLI entry point: routes commands and returns structured results or errors. |
+| [schema.py](skills/li-rails-start/scripts/railslib/schema.py) | Defines contract fields, defaults, types, IDs, references and date/time rules. |
+| [documents.py](skills/li-rails-start/scripts/railslib/documents.py) | Reads and updates marked Markdown blocks, preserves surrounding notes, validates artifacts and computes publication fingerprints. |
+| [proposals.py](skills/li-rails-start/scripts/railslib/proposals.py) | Stages review bundles, applies selected approvals, binds scheduling manifests and records verified outcomes. |
+| [workspace.py](skills/li-rails-start/scripts/railslib/workspace.py) | Finds and loads profiles; manages locks, file replacement, transaction journals, backups and recovery. |
+| [calendar.py](skills/li-rails-start/scripts/railslib/calendar.py) | Expands weekly slots and dated exceptions, resolves timezones and existing coverage, and rejects ambiguous or nonexistent local times. |
+| [metrics.py](skills/li-rails-start/scripts/railslib/metrics.py) | Summarizes already-normalized metrics, deduplicates observations and reports comparable cohorts, missing values and limitations. |
+| [status.py](skills/li-rails-start/scripts/railslib/status.py) | Builds the read-only dashboard of upcoming posts, gaps, pending proposals and next actions. |
+
+From a clone of this repository, you can inspect an existing workspace directly. Replace `example` with your username:
+
+```sh
+python3 skills/li-rails-start/scripts/rails.py validate --workspace linkedin-rails/example
+python3 skills/li-rails-start/scripts/rails.py status --workspace linkedin-rails/example --weeks 2
+```
+
+The [helper interface](skills/li-rails-start/references/helper-interface.md) documents every command, proposal operation, approval record and browser-result format. Developer scripts and tests are described below.
+
 ## Development and validation
 
 ```sh
@@ -104,7 +149,9 @@ python3 -m unittest discover -s tests -v
 python3 tools/check_suite.py
 ```
 
-The tests exercise synthetic approvals, file transactions, calendars, metrics and simulated browser receipts. They do not sign in, upload or schedule live content. [Behavioral scenarios](tests/scenarios.md) cover the conversational decisions a local unit test cannot prove.
+The [runtime tests](tests/test_rails.py) exercise synthetic approvals, file transactions, calendars, metrics and simulated browser receipts. They do not sign in, upload or schedule live content. [Behavioral scenarios](tests/scenarios.md) cover the conversational decisions a local unit test cannot prove.
+
+The [suite checker](tools/check_suite.py) validates skill metadata, local links, templates and artwork, then tests the installed CLI from clean Codex and Claude directory layouts.
 
 The English and Spanish SVGs and PNGs are rebuilt with `python3 tools/build_artwork.py`; PNG export uses `rsvg-convert` from librsvg. This is an authoring dependency only. End users display the fixed help image for their language without rendering it again.
 

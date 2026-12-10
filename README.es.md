@@ -97,6 +97,51 @@ La herramienta local valida datos, dependencias, huellas del contenido y version
 
 La programación mediante navegador admite perfiles personales. El agente comprueba las capacidades actuales de LinkedIn y la zona horaria del dispositivo al ejecutar la tarea. Los límites y controles de la interfaz no se consideran permanentes. Sin herramientas de navegador adecuadas, la revisión puede preparar un paquete aprobado para publicar manualmente.
 
+## Qué hace el código Python
+
+Las skills usan la herramienta Python para mantener la coherencia de los archivos locales y del estado del flujo de trabajo. El agente interpreta tus datos, escribe publicaciones, investiga temas, crea recursos visuales y opera el navegador. Python se ocupa de las comprobaciones repetibles y las operaciones sobre archivos que acompañan esas tareas. En el uso habitual, el agente ejecuta la herramienta por ti.
+
+### De una propuesta a un cambio aprobado
+
+1. **Preparar una propuesta.** `proposal create` coloca los cambios y archivos candidatos en el directorio temporal del sistema, fuera de tu espacio de trabajo guardado, y registra las huellas de los archivos actuales. Las propuestas para guardar incluyen el archivo principal propuesto completo, una revisión de cambios y vistas previas de borradores y recursos. Los archivos guardados permanecen sin cambios.
+2. **Registrar tu selección.** Después de que apruebes elementos concretos y un alcance (`save`, `editorial` o `schedule`), el agente registra tu respuesta real. La herramienta comprueba que la aprobación corresponda al lote revisado, que las dependencias estén seleccionadas y que los archivos no hayan cambiado desde la revisión. Si cambiaron, hace falta una nueva propuesta y aprobación.
+3. **Aplicar los cambios seleccionados.** `proposal apply` reconstruye el resultado a partir de las operaciones elegidas, valida el contrato y sus referencias y escribe los archivos bajo un bloqueo del espacio de trabajo. Registra la aprobación, incrementa la revisión y añade una entrada al historial. La aprobación editorial guarda una huella del material exacto que se publicará; guardar cambios en el texto o los archivos adjuntos invalida ese estado de preparación.
+4. **Registrar resultados del navegador.** La autorización de programación vincula la cuenta, el contenido, los archivos y los horarios de publicación. El agente realiza y verifica la acción en el navegador. `record-result` compara el resultado observado con esa autorización y registra su evidencia y estado. Crear o aprobar un manifiesto no programa por sí solo una publicación.
+
+El agente debe obtener tu consentimiento real y verificar los resultados externos. La herramienta comprueba los registros de aprobación y evidencia que recibe; no puede autenticar por sí sola a quien aprueba ni inspeccionar LinkedIn.
+
+### Transacciones y recuperación
+
+Antes de reemplazar archivos, la herramienta conserva su contenido anterior, el contenido propuesto y un registro de transacción dentro de `.rails/transactions/`. Cada archivo se reemplaza de forma atómica; el registro sigue el progreso del lote completo. Una interrupción puede dejar un lote incompleto que debe recuperarse antes de continuar escribiendo.
+
+`recover` revierte las transacciones locales incompletas cuando todos los archivos afectados siguen coincidiendo con su huella anterior o nueva esperada. Se detiene si encuentra cambios posteriores o una copia de respaldo dañada, para no sobrescribir trabajo ajeno a la transacción. Opera sobre archivos locales; las acciones ya confirmadas en LinkedIn se mantienen.
+
+Los comprobantes de programación verificados se conservan antes de actualizar el estado principal. Si LinkedIn confirma una programación pero falla la escritura local, recupera la transacción si hace falta y vuelve a registrar el comprobante conservado para reparar los registros. Revisa el comprobante y la cola antes de reintentar una acción en el navegador para evitar programar dos veces la misma publicación.
+
+### Estructura del código
+
+El código de ejecución instalado está dentro de `li-rails-start/scripts/`:
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| [rails.py](skills/li-rails-start/scripts/rails.py) | Punto de entrada de la línea de comandos: dirige cada operación y devuelve resultados o errores estructurados. |
+| [schema.py](skills/li-rails-start/scripts/railslib/schema.py) | Define campos, valores predeterminados, tipos, identificadores, referencias y reglas de fechas y horarios del contrato. |
+| [documents.py](skills/li-rails-start/scripts/railslib/documents.py) | Lee y actualiza bloques marcados de Markdown, conserva las notas externas a esos bloques, valida archivos y calcula huellas del material de publicación. |
+| [proposals.py](skills/li-rails-start/scripts/railslib/proposals.py) | Prepara lotes para revisión, aplica las aprobaciones seleccionadas, vincula manifiestos de programación y registra resultados verificados. |
+| [workspace.py](skills/li-rails-start/scripts/railslib/workspace.py) | Encuentra y carga perfiles; gestiona bloqueos, reemplazos de archivos, registros de transacciones, copias de respaldo y recuperación. |
+| [calendar.py](skills/li-rails-start/scripts/railslib/calendar.py) | Expande los horarios semanales y las excepciones por fecha, resuelve zonas horarias y espacios ya cubiertos, y rechaza horas locales ambiguas o inexistentes. |
+| [metrics.py](skills/li-rails-start/scripts/railslib/metrics.py) | Resume métricas ya normalizadas, elimina observaciones duplicadas e informa grupos comparables, valores ausentes y limitaciones. |
+| [status.py](skills/li-rails-start/scripts/railslib/status.py) | Construye el panel de solo lectura con próximas publicaciones, pendientes, propuestas sin aprobar y siguientes acciones. |
+
+Desde una copia del repositorio puedes inspeccionar directamente un espacio de trabajo existente. Reemplaza `example` por tu nombre de usuario:
+
+```sh
+python3 skills/li-rails-start/scripts/rails.py validate --workspace linkedin-rails/example
+python3 skills/li-rails-start/scripts/rails.py status --workspace linkedin-rails/example --weeks 2
+```
+
+La [interfaz de la herramienta](skills/li-rails-start/references/helper-interface.md) documenta todos los comandos, operaciones de propuestas, registros de aprobación y formatos de resultados del navegador. Los scripts de desarrollo y las pruebas se describen a continuación.
+
 ## Desarrollo y verificación
 
 ```sh
@@ -104,7 +149,9 @@ python3 -m unittest discover -s tests -v
 python3 tools/check_suite.py
 ```
 
-Las pruebas cubren aprobaciones ficticias, transacciones de archivos, calendarios, métricas y comprobantes simulados del navegador. No inician sesión ni suben o programan publicaciones reales. Los [escenarios de aceptación](tests/scenarios.md) cubren decisiones de conversación que una prueba local no puede demostrar por sí sola.
+Las [pruebas del código de ejecución](tests/test_rails.py) cubren aprobaciones ficticias, transacciones de archivos, calendarios, métricas y comprobantes simulados del navegador. No inician sesión ni suben o programan publicaciones reales. Los [escenarios de aceptación](tests/scenarios.md) cubren decisiones de conversación que una prueba local no puede demostrar por sí sola.
+
+El [verificador del conjunto de skills](tools/check_suite.py) comprueba metadatos, enlaces locales, plantillas y recursos visuales. Después prueba la herramienta instalada en directorios limpios de Codex y Claude.
 
 Los SVG y PNG en inglés y español se reconstruyen con `python3 tools/build_artwork.py`. La exportación PNG usa `rsvg-convert`, de librsvg. Es una dependencia de creación de los recursos, no de uso de las skills. La ayuda muestra la imagen fija correspondiente al idioma sin volver a renderizarla.
 
