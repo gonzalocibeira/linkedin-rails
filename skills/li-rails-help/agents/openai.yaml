@@ -1,0 +1,9 @@
+interface:
+  display_name: "LinkedIn Rails · Help"
+  short_description: "Explore the thirteen skills and the workflow map"
+  default_prompt: "Use $li-rails-help to explain the skills and show the workflow map."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#F7350D"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,9 @@
+interface:
+  display_name: "LinkedIn Rails · Set schedule"
+  short_description: "Define posting cadence, content mix and timezone"
+  default_prompt: "Use $li-rails-set-schedule to plan three weekly posts with a lighter Friday."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#F7350D"
+policy:
+  allow_implicit_invocation: true

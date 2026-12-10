@@ -1,0 +1,9 @@
+interface:
+  display_name: "LinkedIn Rails · Start"
+  short_description: "Build an approved profile from exports and context"
+  default_prompt: "Use $li-rails-start to set up my profile from my CV and context exports."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#F7350D"
+policy:
+  allow_implicit_invocation: true

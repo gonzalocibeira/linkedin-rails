@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "column_mapping": {
+    "post_key": "Fictional activity CSV: Post ID",
+    "impressions": "Fictional activity CSV: Impressions",
+    "clicks": "Fictional activity CSV: Clicks"
+  },
+  "metric_definitions": {
+    "impressions": "Cumulative reported impressions, count",
+    "clicks": "Cumulative reported clicks, count; null when absent"
+  },
+  "rows": [
+    {
+      "post_key": "fictional-post-1",
+      "published_at": "2026-11-01T12:00:00Z",
+      "observed_at": "2026-12-01T12:00:00Z",
+      "window_kind": "snapshot",
+      "period_start": null,
+      "period_end": null,
+      "metrics": {"impressions": 100, "clicks": null}
+    },
+    {
+      "post_key": "fictional-post-1",
+      "published_at": "2026-11-01T12:00:00Z",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "window_kind": "snapshot",
+      "period_start": null,
+      "period_end": null,
+      "metrics": {"impressions": 150, "clicks": null}
+    },
+    {
+      "post_key": "fictional-post-2",
+      "published_at": "2026-11-20T12:00:00Z",
+      "observed_at": "2026-12-02T12:00:00Z",
+      "window_kind": "snapshot",
+      "period_start": null,
+      "period_end": null,
+      "metrics": {"impressions": 90, "clicks": 0}
+    }
+  ]
+}

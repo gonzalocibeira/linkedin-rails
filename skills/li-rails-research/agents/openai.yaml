@@ -1,0 +1,9 @@
+interface:
+  display_name: "LinkedIn Rails · Research"
+  short_description: "Research relevant topics and current publishing facts"
+  default_prompt: "Use $li-rails-research to research current sources for my content pillars."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#F7350D"
+policy:
+  allow_implicit_invocation: true

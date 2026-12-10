@@ -1,0 +1,9 @@
+interface:
+  display_name: "LinkedIn Rails · Ideas"
+  short_description: "Build a backlog of supported LinkedIn post angles"
+  default_prompt: "Use $li-rails-ideas to suggest five angles from my approved knowledge."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#F7350D"
+policy:
+  allow_implicit_invocation: true

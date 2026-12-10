@@ -1,0 +1,9 @@
+interface:
+  display_name: "LinkedIn Rails · Status"
+  short_description: "Read your calendar, pending reviews and next actions"
+  default_prompt: "Use $li-rails-status to show my upcoming calendar and missing work."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#F7350D"
+policy:
+  allow_implicit_invocation: true

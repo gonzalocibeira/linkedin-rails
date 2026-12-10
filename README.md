@@ -1,65 +1,119 @@
-<img src="assets/logo.png" width="80" height="80" alt="">
+[English](README.md) · [Español](README.es.md) · [MIT License](LICENSE)
 
-# LinkedIn Skills
+<img src="assets/wordmark.png" width="396" height="162" alt="LinkedIn Rails">
 
-Two agent skills for turning a project, draft, or recent conversation into a LinkedIn post and an accompanying visual. Use them together or on their own.
+# LinkedIn Rails
 
-I’ve made LinkedIn carousels about a Japanese reading extension and a watch strap I designed for 3D printing. One got a PS1-style fox. The other got a diagram of a spring bar, because it turns out a tiny metal pin can be the whole point of a slide.
+Thirteen agent skills for creating and managing LinkedIn posts from your own experience, in your own voice. A shared knowledge file connects your profile, topic backlog, posting schedule, drafts, research and analytics. You approve what gets saved, what is ready, and what gets scheduled.
 
-After trying different openings, trimming drafts, and reworking the visuals, I wanted a way to reuse the parts that worked. That’s why I built these two skills. Start with a detail I can back up. Cut any line I’d never say out loud. Give the visual a reason to be there.
+![LinkedIn Rails workflow](skills/li-rails-help/assets/rails-map.png)
+
+Summary images: [English](skills/li-rails-help/assets/rails-map.png) · [Español](skills/li-rails-help/assets/rails-map-es.png). Help selects the user's requested or conversation language; both maps keep the same command names.
+
+## Skills
 
 | Skill | What it does |
 | --- | --- |
-| [`linkedin-post`](skills/linkedin-post/SKILL.md) | Finds firsthand stories in the context you share, drafts in your voice, and revises copy while preserving lines you want to keep. |
-| [`linkedin-visual`](skills/linkedin-visual/SKILL.md) | Creates or revises a static image, looping GIF, or multipage PDF carousel. It checks the exported file for readability and private details. |
+| [`li-rails-start`](skills/li-rails-start/SKILL.md) | Builds your profile workspace from a LinkedIn export/CV, analytics, optional context, and another agent's context export. |
+| [`li-rails-help`](skills/li-rails-help/SKILL.md) | Explains the suite and always shows the same workflow map. |
+| [`li-rails-set-schedule`](skills/li-rails-set-schedule/SKILL.md) | Sets weekly cadence, content mix, times, timezone and dated exceptions. |
+| [`li-rails-ideas`](skills/li-rails-ideas/SKILL.md) | Builds an evidence-backed topic backlog, including an evergreen reserve. |
+| [`li-rails-draft`](skills/li-rails-draft/SKILL.md) | Writes or revises a complete post with supported details and scoped voice preferences. |
+| [`li-rails-draft-schedule`](skills/li-rails-draft-schedule/SKILL.md) | Drafts a requested number of weeks across your saved schedule. |
+| [`li-rails-asset`](skills/li-rails-asset/SKILL.md) | Produces actual images, looping GIFs or PDF carousels and checks the exports. |
+| [`li-rails-review`](skills/li-rails-review/SKILL.md) | Checks copy/assets and collects approval for exact selected versions. |
+| [`li-rails-research`](skills/li-rails-research/SKILL.md) | Researches current sources, publishing practices and relevant topics. |
+| [`li-rails-update`](skills/li-rails-update/SKILL.md) | Adds or corrects facts, context, sharing decisions and reusable preferences. |
+| [`li-rails-analyze`](skills/li-rails-analyze/SKILL.md) | Analyzes exports and proposes improvements, topic ideas and measurable experiments. |
+| [`li-rails-post-schedule`](skills/li-rails-post-schedule/SKILL.md) | Uses a live browser to schedule exact approved posts on your personal profile and verify results. |
+| [`li-rails-status`](skills/li-rails-status/SKILL.md) | Reads your calendar, gaps, pending reviews, content mix and next actions. |
 
 ## Install
 
-Clone the repository.
+Clone the repository, then copy **all thirteen folders together**. Shared templates and the helper live under `li-rails-start` and are used by the other skills.
 
 ```sh
-git clone https://github.com/gonzalocibeira/linkedin-skills.git
-cd linkedin-skills
+git clone https://github.com/gonzalocibeira/linkedin-rails.git
+cd linkedin-rails
 ```
 
-For **Codex**, copy both skills into your personal skills directory.
+For Codex:
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
-cp -R skills/linkedin-post skills/linkedin-visual "$HOME/.agents/skills/"
+cp -R skills/li-rails-* "$HOME/.agents/skills/"
 ```
 
-For **Claude Code**, use its personal skills directory.
+For Claude Code:
 
 ```sh
 mkdir -p "$HOME/.claude/skills"
-cp -R skills/linkedin-post skills/linkedin-visual "$HOME/.claude/skills/"
+cp -R skills/li-rails-* "$HOME/.claude/skills/"
 ```
 
-For a single project, use `.agents/skills/` or `.claude/skills/` in that project instead. Start a fresh session after copying the folders. [Codex skill docs](https://learn.chatgpt.com/docs/build-skills) · [Claude Code skill docs](https://code.claude.com/docs/en/skills)
+For project-local use, copy into that project's `.agents/skills/` or `.claude/skills/`. Start a new agent session after installation. These replace the former `linkedin-post` and `linkedin-visual` skills; remove those old installed folders if you previously copied them. There are no compatibility aliases.
 
-## Try it
+The local helper requires Python 3.9+ and a system IANA timezone database; it has no third-party Python dependencies. The agent needs file-reading tools for your input formats, web search for current research, rendering tools for visuals, and browser automation with user login handoff for scheduling. Which tools supply those capabilities depends on the host. The helper itself does not browse, generate images or parse arbitrary native exports.
 
-In Codex, mention the skill by name.
+## Start and create
+
+Codex examples:
 
 ```text
-Use $linkedin-post to find three post ideas from the project notes I shared.
-
-Use $linkedin-post to shorten this draft. Keep the first and last lines exactly as written.
-
-Use $linkedin-visual to turn this post into a five-page PDF carousel. Use the screenshots I attached.
+Use $li-rails-start to set up my profile from this CV.
+Use $li-rails-set-schedule for three posts weekly: two serious and a lighter Friday.
+Use $li-rails-ideas to suggest five angles grounded in my recent work.
+Use $li-rails-draft-schedule to draft the next two weeks.
+Use $li-rails-asset to make a carousel for post-….
+Use $li-rails-review to review these drafts and assets.
+Use $li-rails-post-schedule to schedule the ready posts for next week.
+Use $li-rails-analyze to compare these two activity exports.
+Use $li-rails-status to show what is missing for the next two weeks.
 ```
 
-In Claude Code, invoke the same skills with `/linkedin-post` or `/linkedin-visual` followed by your request.
+In Claude Code, use `/li-rails-start`, `/li-rails-draft-schedule`, and the corresponding slash names followed by your request. Arguments are natural language.
 
-For both in one workflow, ask `linkedin-post` to draft from your notes, then give `linkedin-visual` the final copy and any screenshots, brand assets, or format requirements. Publishing to LinkedIn is manual.
+Start asks for a complete LinkedIn profile export or CV, analytics, optional free-text context and an agent export. It provides a fixed prompt to paste into another agent and waits for the response or an explicit skip. Analytics and agent context can be skipped; the profile/CV is required. Initial suggestions and inferred preferences are shown for your review.
 
-The skills contain instructions and optional interface metadata. Post discovery depends on the context your agent can access. Visual exports require an agent with suitable rendering tools and permission to write files.
+## Your knowledge workspace
 
-## Contribute
+The default location is `linkedin-rails/<username>/li-rails-<username>.md` inside your working directory. Each profile has its own folder. The [versioned contract](skills/li-rails-start/references/workspace-contract.md) defines fixed Markdown sections containing structured JSON. The [blank master](skills/li-rails-start/references/master-template.md) and [post template](skills/li-rails-start/references/post-template.md) show every field.
 
-Issues and pull requests are welcome. For a behavior change, include an example prompt and describe the output you expected. Use fictional or sanitized examples when sharing work context.
+The master file holds profile knowledge, sources, strategy, voice, visual preferences, sharing boundaries, cadence, backlog, post index, concise research/analytics findings, experiments and approvals. Companion files contain complete drafts, actual assets and detailed reports. Copy the whole workspace when moving between agents. Raw originals are referenced unless you explicitly choose to retain copies.
 
-## License
+Personal workspaces in this repository are ignored by Git. Keep private inputs out of contributions; tests and examples use fictional material.
 
-Released under the [MIT License](LICENSE). You can use, modify, and redistribute the skills, including commercially, under the license terms.
+## Approval and scheduling
+
+Every persistent workspace change is reviewed. Temporary draft/asset previews can be prepared before approval. Partial batch approval saves only selected items and selected dependencies; stale versions require a fresh review.
+
+1. **Save** retains working drafts, facts, reports, ideas or assets.
+2. **Editorial approval** marks exact final copy and attachments `ready`.
+3. **Scheduling approval** authorizes an exact account/content/assets/date/timezone batch in LinkedIn.
+
+Revisions to publication material invalidate its final approval. Browser submission happens only after scheduling approval, and each `scheduled` result needs observed confirmation. Passing a date never automatically marks a post published. If submission is uncertain, the agent stops and checks the queue before retrying. Confirmed partial successes and receipts are retained.
+
+The helper validates data, dependencies, fingerprints and file versions; the skills obtain real user consent. It cannot independently authenticate approval. Read the [approval protocol](skills/li-rails-start/references/approval-protocol.md) and [helper interface](skills/li-rails-start/references/helper-interface.md) for operational details.
+
+Browser scheduling currently targets personal profiles. Live LinkedIn support and device timezone are checked at execution rather than encoded as permanent UI selectors/limits. Without capable browser tools, review can prepare an approved manual publication packet.
+
+## Development and validation
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 tools/check_suite.py
+```
+
+The tests exercise synthetic approvals, file transactions, calendars, metrics and simulated browser receipts. They do not sign in, upload or schedule live content. [Behavioral scenarios](tests/scenarios.md) cover the conversational decisions a local unit test cannot prove.
+
+The English and Spanish SVGs and PNGs are rebuilt with `python3 tools/build_artwork.py`; PNG export uses `rsvg-convert` from librsvg. This is an authoring dependency only. End users display the fixed help image for their language without rendering it again.
+
+Brand assets include the [logo](assets/logo.svg), [transparent symbol](assets/mark.svg), [monochrome symbol](assets/mark-mono.svg), and wordmarks for [light](assets/wordmark.svg), [dark](assets/wordmark-dark.svg), and [transparent](assets/wordmark-transparent.svg) backgrounds, with matching PNG exports. The approved quotation-and-rails symbol is used in all skill icons and both summary maps. Wordmark lettering is outlined in [the vector source](assets/brand-lettering.svg), so the logo has no live-font dependency.
+
+Future candidates are `sync` for external-state reconciliation, `campaign` for connected series and `repurpose` for longer source material. They are not part of the thirteen-skill release.
+
+## Contribute and license
+
+For a behavior change, include a fictional/sanitized example request, expected behavior and relevant validation. Report limitations honestly, especially when a host lacks a needed capability.
+
+Released under the [MIT License](LICENSE).

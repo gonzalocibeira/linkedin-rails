@@ -1,0 +1,9 @@
+interface:
+  display_name: "LinkedIn Rails · Draft"
+  short_description: "Write or revise one supported post in your voice"
+  default_prompt: "Use $li-rails-draft to draft a post from an approved backlog idea."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#F7350D"
+policy:
+  allow_implicit_invocation: true

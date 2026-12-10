@@ -1,0 +1,9 @@
+interface:
+  display_name: "LinkedIn Rails · Analyze"
+  short_description: "Analyze exports and propose measurable improvements"
+  default_prompt: "Use $li-rails-analyze to analyze my activity export and suggest experiments."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#F7350D"
+policy:
+  allow_implicit_invocation: true

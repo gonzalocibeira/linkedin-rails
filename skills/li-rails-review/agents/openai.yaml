@@ -1,0 +1,9 @@
+interface:
+  display_name: "LinkedIn Rails · Review"
+  short_description: "Review exact drafts and assets before approval"
+  default_prompt: "Use $li-rails-review to review my selected drafts and their assets."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#F7350D"
+policy:
+  allow_implicit_invocation: true

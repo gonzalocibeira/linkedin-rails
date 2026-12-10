@@ -1,0 +1,9 @@
+interface:
+  display_name: "LinkedIn Rails · Draft schedule"
+  short_description: "Draft complete posts across the next few weeks"
+  default_prompt: "Use $li-rails-draft-schedule to draft the next two weeks using my saved cadence."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#F7350D"
+policy:
+  allow_implicit_invocation: true
