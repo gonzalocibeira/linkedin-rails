@@ -4,18 +4,32 @@
 
 # LinkedIn Rails
 
-Trece skills para crear y gestionar publicaciones de LinkedIn a partir de tu experiencia y con tu propia voz. Un archivo de contexto conecta tu perfil, las ideas, el calendario, los borradores, la investigación y las métricas. Tú apruebas qué se guarda, qué está listo y qué se programa.
+LinkedIn Rails es un sistema editorial asistido por agentes para LinkedIn. Conecta tu contexto, ideas, borradores, recursos visuales y métricas en un mismo flujo de trabajo, con aprobación humana en cada etapa.
+
+Está pensado para Codex y Claude Code y combina trece skills, un espacio de conocimiento portátil y una herramienta local en Python. Creas publicaciones a partir de tu experiencia y con tu propia voz, y apruebas qué se guarda, qué está listo y qué se programa.
 
 ![Cómo funciona LinkedIn Rails](skills/li-rails-help/assets/rails-map-es.png)
 
 Imágenes de resumen: [Español](skills/li-rails-help/assets/rails-map-es.png) · [English](skills/li-rails-help/assets/rails-map.png). La ayuda muestra el idioma solicitado o el de la conversación. Los nombres de las skills son iguales en ambos idiomas.
 
-## Skills
+## Cómo se conectan las partes
+
+| Capa | Función |
+| --- | --- |
+| **Skills del agente** | Son los puntos de entrada para configurar el perfil, planificar, escribir, crear recursos visuales, revisar, investigar, actualizar, analizar y programar. Guían al agente en cada tarea. |
+| **Espacio de conocimiento** | Conserva tu perfil, fuentes, preferencias de escritura, decisiones e historial de aprobaciones entre sesiones. Un contrato Markdown versionado enlaza los borradores completos, los recursos visuales y los informes. |
+| **Herramienta local en Python** | Valida estados y versiones del contenido, aplica cambios aprobados, registra resultados y permite recuperar escrituras locales interrumpidas. |
+
+El flujo editorial lleva las ideas por la escritura, los recursos visuales, la revisión y la programación. La investigación aporta evidencia y temas; las métricas ayudan a proponer mejoras y experimentos. Las conclusiones aprobadas alimentan la siguiente ronda de planificación. La memoria compartida y las aprobaciones separadas para guardar, validar la versión final y programar conectan estas etapas entre sesiones.
+
+Invocas las skills dentro de Codex o Claude Code. El agente aporta las capacidades de escritura, investigación, renderizado y navegador; el espacio de trabajo y la herramienta local mantienen la continuidad y la coherencia de los registros. Las acciones se ejecutan cuando las solicitas y siguen el flujo de aprobación.
+
+## Skills: puntos de entrada al flujo
 
 | Skill | Qué hace |
 | --- | --- |
 | [`li-rails-start`](skills/li-rails-start/SKILL.md) | Crea tu espacio de trabajo a partir de un perfil de LinkedIn o CV, métricas, contexto opcional y una exportación de contexto de otro agente. |
-| [`li-rails-help`](skills/li-rails-help/SKILL.md) | Explica las skills y muestra el mapa fijo del flujo de trabajo. |
+| [`li-rails-help`](skills/li-rails-help/SKILL.md) | Explica el sistema editorial y sus skills, y muestra el mapa fijo del flujo en tu idioma. |
 | [`li-rails-set-schedule`](skills/li-rails-set-schedule/SKILL.md) | Define frecuencia semanal, mezcla de contenidos, horarios, zona horaria y excepciones por fecha. |
 | [`li-rails-ideas`](skills/li-rails-ideas/SKILL.md) | Propone ideas con respaldo y mantiene una reserva de temas que no dependen de la actualidad. |
 | [`li-rails-draft`](skills/li-rails-draft/SKILL.md) | Escribe o revisa una publicación completa, respetando los hechos y tus preferencias de escritura. |

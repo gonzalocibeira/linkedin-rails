@@ -4,18 +4,32 @@
 
 # LinkedIn Rails
 
-Thirteen agent skills for creating and managing LinkedIn posts from your own experience, in your own voice. A shared knowledge file connects your profile, topic backlog, posting schedule, drafts, research and analytics. You approve what gets saved, what is ready, and what gets scheduled.
+LinkedIn Rails is an agent-assisted editorial system for LinkedIn. It connects your context, ideas, drafts, visuals and analytics in one workflow, with human approval at every step.
+
+Built for Codex and Claude Code, it combines thirteen skills, a portable knowledge workspace and a local Python helper. You create posts from your own experience, in your own voice, and approve what gets saved, what is ready and what gets scheduled.
 
 ![LinkedIn Rails workflow](skills/li-rails-help/assets/rails-map.png)
 
 Summary images: [English](skills/li-rails-help/assets/rails-map.png) · [Español](skills/li-rails-help/assets/rails-map-es.png). Help selects the user's requested or conversation language; both maps keep the same command names.
 
-## Skills
+## How the system fits together
+
+| Layer | Role |
+| --- | --- |
+| **Agent skills** | Provide the entry points for onboarding, planning, drafting, assets, review, research, updates, analysis and scheduling. They guide the host agent through each task. |
+| **Knowledge workspace** | Carries profile context, sources, writing preferences, decisions and approval history between sessions. A versioned Markdown contract links the full drafts, assets and reports. |
+| **Local Python helper** | Validates state and content versions, applies approved file updates, records results and supports recovery from interrupted local writes. |
+
+The editorial workflow moves ideas through drafting, assets, review and scheduling. Research adds evidence and topics; analytics informs proposed improvements and experiments. Approved findings feed the next round of planning. Shared memory and separate save, editorial and scheduling approvals connect these steps across sessions.
+
+You invoke the skills inside Codex or Claude Code. The host agent supplies the writing, research, rendering and browser capabilities; the workspace and helper maintain continuity and consistent local records. Actions run when requested and remain subject to the approval workflow.
+
+## Skills: workflow entry points
 
 | Skill | What it does |
 | --- | --- |
 | [`li-rails-start`](skills/li-rails-start/SKILL.md) | Builds your profile workspace from a LinkedIn export/CV, analytics, optional context, and another agent's context export. |
-| [`li-rails-help`](skills/li-rails-help/SKILL.md) | Explains the suite and always shows the same workflow map. |
+| [`li-rails-help`](skills/li-rails-help/SKILL.md) | Explains the editorial system and its skills, and shows the fixed workflow map for your language. |
 | [`li-rails-set-schedule`](skills/li-rails-set-schedule/SKILL.md) | Sets weekly cadence, content mix, times, timezone and dated exceptions. |
 | [`li-rails-ideas`](skills/li-rails-ideas/SKILL.md) | Builds an evidence-backed topic backlog, including an evergreen reserve. |
 | [`li-rails-draft`](skills/li-rails-draft/SKILL.md) | Writes or revises a complete post with supported details and scoped voice preferences. |

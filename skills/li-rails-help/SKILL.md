@@ -1,9 +1,11 @@
 ---
 name: li-rails-help
-description: Explain the LinkedIn Rails skills, show the fixed workflow map, and give Codex or Claude Code invocation examples. Works without a profile or workspace.
+description: Explain the LinkedIn Rails editorial system and its skills, show the fixed workflow map, and give Codex or Claude Code invocation examples. Works without a profile or workspace.
 ---
 
 # Help with LinkedIn Rails
+
+Introduce LinkedIn Rails as an agent-assisted editorial system for LinkedIn. Explain how thirteen skills guide the host agent, a portable knowledge workspace preserves context and decisions, and a local Python helper validates state and applies approved file changes. Connect planning, drafting, assets, review and scheduling with research and analytics that inform future work. Describe the skills as the system's workflow entry points. It runs inside Codex or Claude Code using the host's available tools and explicit human approvals.
 
 Read [the skill catalog](references/catalog.md). Always show a fixed workflow map as an image: [English](assets/rails-map.png) or [Spanish](assets/rails-map-es.png). Use the Spanish image when the user requests Spanish or is speaking Spanish; use English otherwise. An explicit language request takes precedence over conversation language. Show both when requested. Keep the actual skill/command names unchanged in either language.
 

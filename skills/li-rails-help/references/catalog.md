@@ -1,5 +1,7 @@
 # Skill catalog
 
+LinkedIn Rails is an agent-assisted editorial system for LinkedIn. Its thirteen skills are workflow entry points backed by a portable knowledge workspace and a local Python helper. Shared context, separate approval scopes and research/analytics feedback connect the tasks across sessions. Explain these roles before listing individual skills, using the user's language.
+
 | Skill | Purpose | Example request |
 | --- | --- | --- |
 | `li-rails-start` | Build the approved profile/knowledge file from exports and context | Set up Rails from my CV. |

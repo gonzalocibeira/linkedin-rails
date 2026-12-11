@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="1680" height="1160" viewBox="0 0 1680 1160" role="img" aria-labelledby="title desc"><title id="title">LinkedIn Rails — thirteen skills, one knowledge file</title><desc id="desc">Railway map: start, ideas, draft, asset, review and post-schedule. Set-schedule and draft-schedule plan the calendar. Research, update and analyze feed the knowledge file. Help and status are read-only. Save, editorial and scheduling approvals are separate.</desc><rect width="1680" height="1160" fill="#FDF7EE"/>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="1680" height="1160" viewBox="0 0 1680 1160" role="img" aria-labelledby="title desc"><title id="title">LinkedIn Rails — agent-assisted editorial system</title><desc id="desc">An editorial system combining agent skills, a portable knowledge workspace and a local Python helper. Railway map: start, ideas, draft, asset, review and post-schedule. Set-schedule and draft-schedule plan the calendar. Research, update and analyze feed the knowledge file. Help and status are read-only. Save, editorial and scheduling approvals are separate.</desc><rect width="1680" height="1160" fill="#FDF7EE"/>
 <g transform="translate(80 55) scale(.72)"><g transform="translate(24 40) scale(.356)"><g fill="#F7350D">
 <path d="M1 400 219 51C239 19 260 0 284 0H431L340 157C316 187 301 221 301 253V342H426L397 401H211L299 234C290 221 276 217 251 219C256 188 282 153 319 125C280 123 244 138 214 160C181 191 163 225 163 259V400Z"/>
 <path d="M458 126H534L429 335V248C429 228 416 216 402 216H376C380 182 403 155 431 134C439 128 448 126 458 126Z"/>
@@ -6,7 +6,7 @@
 <g font-family="Inter,Helvetica Neue,Arial,sans-serif">
 <text x="96" y="220" font-size="26" font-weight="400" fill="#676159" text-anchor="start">Your knowledge. Your voice. Your approval.</text>
 <rect x="1180" y="79" width="404" height="66" rx="33" fill="#161614"/>
-<text x="1382" y="120" font-size="20" font-weight="650" fill="#FDF7EE" text-anchor="middle" letter-spacing="1">13 SKILLS · ONE PROFILE</text>
+<text x="1382" y="120" font-size="20" font-weight="650" fill="#FDF7EE" text-anchor="middle" letter-spacing="1">EDITORIAL SYSTEM</text>
 <text x="96" y="298" font-size="16" font-weight="700" fill="#F7350D" text-anchor="start" letter-spacing="3">CREATE</text>
 <path d="M160 365H1490" fill="none" stroke="#F7350D" stroke-width="10" stroke-linecap="round"/>
 <path d="M700 365V318Q700 300 720 300H1220Q1240 300 1240 318V365" fill="none" stroke="#F7350D" stroke-width="3" stroke-dasharray="6 8"/>

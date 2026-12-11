@@ -13,7 +13,7 @@ NAMES = ("start", "help", "set-schedule", "ideas", "draft-schedule", "draft", "a
          "review", "research", "update", "analyze", "post-schedule", "status")
 SPANISH = {
     "Your knowledge. Your voice. Your approval.": "Tu experiencia. Tu voz. Tu aprobación.",
-    "13 SKILLS · ONE PROFILE": "13 HERRAMIENTAS · UN PERFIL",
+    "EDITORIAL SYSTEM": "SISTEMA EDITORIAL",
     "CREATE": "CREAR",
     "Text-only posts can skip assets": "Los posts de texto no necesitan recursos visuales",
     "Profile + exports": "Perfil + exportaciones",
@@ -107,15 +107,15 @@ def workflow(language="en"):
         text(x, y + 48, name, 23, 700, anchor="middle")
         for index, caption in enumerate(captions):
             text(x, y + 78 + 25 * index, caption, 18, fill=MUTED, anchor="middle")
-    title = "LinkedIn Rails — thirteen skills, one knowledge file" if language == "en" else "LinkedIn Rails — trece herramientas, un archivo de contexto"
-    description = ("Railway map: start, ideas, draft, asset, review and post-schedule. Set-schedule and draft-schedule plan the calendar. Research, update and analyze feed the knowledge file. Help and status are read-only. Save, editorial and scheduling approvals are separate."
-        if language == "en" else "Mapa ferroviario: start, ideas, draft, asset, review y post-schedule. Set-schedule y draft-schedule planifican el calendario. Research, update y analyze alimentan el archivo de contexto. Help y status son de solo lectura. Guardar, aprobar la versión final y autorizar la programación son decisiones separadas.")
+    title = "LinkedIn Rails — agent-assisted editorial system" if language == "en" else "LinkedIn Rails — sistema editorial asistido por agentes"
+    description = ("An editorial system combining agent skills, a portable knowledge workspace and a local Python helper. Railway map: start, ideas, draft, asset, review and post-schedule. Set-schedule and draft-schedule plan the calendar. Research, update and analyze feed the knowledge file. Help and status are read-only. Save, editorial and scheduling approvals are separate."
+        if language == "en" else "Un sistema editorial que combina skills del agente, un espacio de conocimiento portátil y una herramienta local en Python. Mapa ferroviario: start, ideas, draft, asset, review y post-schedule. Set-schedule y draft-schedule planifican el calendario. Research, update y analyze alimentan el archivo de contexto. Help y status son de solo lectura. Guardar, aprobar la versión final y autorizar la programación son decisiones separadas.")
     add(f'<svg xmlns="http://www.w3.org/2000/svg" xml:lang="{language}" width="1680" height="1160" viewBox="0 0 1680 1160" role="img" aria-labelledby="title desc"><title id="title">{html.escape(title)}</title><desc id="desc">{html.escape(description)}</desc><rect width="1680" height="1160" fill="{PAPER}"/>')
     add(f'<g transform="translate(80 55) scale(.72)">{lockup()}</g>')
     add('<g font-family="Inter,Helvetica Neue,Arial,sans-serif">')
     text(96, 220, "Your knowledge. Your voice. Your approval.", 26, fill=MUTED)
     add(f'<rect x="1180" y="79" width="404" height="66" rx="33" fill="{INK}"/>')
-    text(1382, 120, "13 SKILLS · ONE PROFILE", 20, 650, PAPER, "middle", 1)
+    text(1382, 120, "EDITORIAL SYSTEM", 20, 650, PAPER, "middle", 1)
     text(96, 298, "CREATE", 16, 700, fill=PRIMARY, spacing=3)
     add(f'<path d="M160 365H1490" fill="none" stroke="{PRIMARY}" stroke-width="10" stroke-linecap="round"/>')
     add(f'<path d="M700 365V318Q700 300 720 300H1220Q1240 300 1240 318V365" fill="none" stroke="{PRIMARY}" stroke-width="3" stroke-dasharray="6 8"/>')
